@@ -8,6 +8,7 @@
 <meta property="og:title" content="JudgeGPT &amp; RogueGPT: AI News Authenticity Research">
 <meta property="og:description" content="Empirical research on human susceptibility to AI-generated misinformation. ACM WebConf 2026.">
 <meta property="og:image" content="https://raw.githubusercontent.com/aloth/JudgeGPT/main/figures/judgegpt-human-vs-ai-news-authenticity-evaluation-wide.png">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -17,6 +18,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 50px;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(239,68,68,0.08) 0%,rgba(168,85,247,0.05) 50%,transparent 70%);pointer-events:none}
+.hero-logo{width:64px;height:64px;border-radius:16px;margin-bottom:16px;box-shadow:0 12px 32px rgba(8,145,178,0.3)}
 .hero-label{font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);font-weight:600;margin-bottom:16px}
 .hero h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:20px;letter-spacing:-0.02em}
 .hero h1 .q{color:var(--red)}
@@ -36,7 +38,8 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 .pipe-step{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 22px;flex:1;min-width:200px;position:relative;transition:border-color 0.2s}
 .pipe-step:hover{border-color:var(--purple)}
 .pipe-step .num{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--purple);color:#fff;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.pipe-step .icon{font-size:36px;margin-bottom:12px;margin-top:8px}
+.pipe-step .icon{font-size:36px;margin-bottom:12px;margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:44px}
+.pipe-step .icon img{width:44px;height:44px;border-radius:11px;display:block;box-shadow:0 6px 16px rgba(0,0,0,0.35)}
 .pipe-step h3{font-size:1rem;font-weight:700;margin-bottom:4px}
 .pipe-step .repo{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--cyan);margin-bottom:8px}
 .pipe-step p{color:var(--muted);font-size:0.85rem;line-height:1.5}
@@ -124,6 +127,7 @@ footer a{color:var(--muted);text-decoration:none}
 <body>
 
 <section class="hero">
+  <img src="assets/logo.svg" alt="JudgeGPT logo" class="hero-logo" width="64" height="64">
   <div class="hero-label">ACM WebConf 2026 · Dubai</div>
   <h1>Can humans tell <span class="q">AI news</span> from real journalism<span class="q">?</span></h1>
   <p>A two-part research platform: RogueGPT generates controlled AI news stimuli. JudgeGPT measures whether humans can detect them. The answer might surprise you.</p>
@@ -151,7 +155,7 @@ footer a{color:var(--muted);text-decoration:none}
   <div class="pipe-flow">
     <div class="pipe-step">
       <div class="num">1</div>
-      <div class="icon">🧪</div>
+      <div class="icon"><img src="https://aloth.github.io/RogueGPT/assets/logo.svg" alt="RogueGPT logo" width="44" height="44"></div>
       <h3>Generate</h3>
       <div class="repo">RogueGPT</div>
       <p>Controlled AI news generation across 10 models, 4 languages, 5 journalistic styles.</p>
@@ -167,7 +171,7 @@ footer a{color:var(--muted);text-decoration:none}
     <div class="pipe-arrow">→</div>
     <div class="pipe-step">
       <div class="num">3</div>
-      <div class="icon">⚖️</div>
+      <div class="icon"><img src="assets/logo.svg" alt="JudgeGPT logo" width="44" height="44"></div>
       <h3>Evaluate</h3>
       <div class="repo">JudgeGPT</div>
       <p>Humans judge authenticity in a controlled experiment. Confidence, reasoning, and demographics captured.</p>

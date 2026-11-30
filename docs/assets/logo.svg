@@ -1,0 +1,19 @@
+<!-- Copyright (c) 2026 Alexander Loth. All Rights Reserved. See LICENSE.md -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="judgegpt-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="100%" stop-color="#155e75"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#judgegpt-bg)"/>
+  <circle cx="32" cy="32" r="19" fill="#ffffff" fill-opacity="0.09" stroke="#67e8f9" stroke-width="3.2"/>
+  <path d="M32 20V44" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M25.5 44H38.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M21 25.5H43" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M21 25.5L18.2 33.5M21 25.5L23.8 33.5" stroke="#a5f3fc" stroke-width="2" stroke-linecap="round"/>
+  <path d="M43 25.5L40.2 33.5M43 25.5L45.8 33.5" stroke="#a5f3fc" stroke-width="2" stroke-linecap="round"/>
+  <path d="M16.8 33.5C16.8 36.2 18.7 37.8 21 37.8C23.3 37.8 25.2 36.2 25.2 33.5H16.8Z" fill="#ffffff"/>
+  <path d="M38.8 33.5C38.8 36.2 40.7 37.8 43 37.8C45.3 37.8 47.2 36.2 47.2 33.5H38.8Z" fill="#ffffff"/>
+  <circle cx="32" cy="25.5" r="2.6" fill="#67e8f9"/>
+</svg>

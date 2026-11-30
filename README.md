@@ -1,4 +1,4 @@
-# JudgeGPT: An Empirical Platform for Evaluating News Authenticity in the Age of AI
+# <img src="docs/assets/logo.svg" alt="" width="34" align="absmiddle"> JudgeGPT: An Empirical Platform for Evaluating News Authenticity in the Age of AI
 
 [![arXiv](https://img.shields.io/badge/arXiv-2601.21963-B31B1B.svg)](https://arxiv.org/abs/2601.21963)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18703384.svg)](https://doi.org/10.5281/zenodo.18703384)
@@ -324,7 +324,7 @@ For substantial changes, please open an issue first.
 
 ## License
 
-This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details.
+This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details. Project name and brand assets: [All Rights Reserved](docs/assets/LICENSE.md).
 
 ## Acknowledgments
 

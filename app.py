@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import pandas as pd
 import uuid
@@ -739,9 +740,10 @@ except (ValueError, TypeError):
     max_age = 133.0 # Default value
 
 # Configure the Streamlit page with a title and icon.
+_PAGE_ICON = os.path.join(os.path.abspath(os.path.dirname(__file__)), "docs", "assets", "logo-128.png")
 st.set_page_config(
     page_title = _("Real or Fake?"),
-    page_icon = "🙈",
+    page_icon = _PAGE_ICON if os.path.exists(_PAGE_ICON) else "⚖️",
         menu_items = {
         'Get Help': f"mailto:{__email__}",
         'Report a bug': __report_a_bug__,
