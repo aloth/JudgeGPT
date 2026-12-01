@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 <p align="center">
-  <img src="figures/judgegpt-human-vs-ai-news-authenticity-evaluation-wide.png" alt="JudgeGPT - Can humans distinguish AI-generated news from real journalism?" width="700">
+  <img src="docs/assets/readme-preview.png" alt="JudgeGPT - Live Streamlit evaluation interface" width="760">
 </p>
 
 > **If JudgeGPT is useful for your research, please [cite the papers](#citation) and star the repository.** GitHub's "Cite this repository" button in the sidebar gives the reference in APA and BibTeX.
@@ -16,7 +16,7 @@
 
 **539 people have tried. 2,546 judgments later, the answer is: it is harder than you think.**
 
-JudgeGPT is a live, crowdsourced experiment that puts human perception to the test. You read a news fragment, rate it on two axes, and immediately find out whether a human or a machine wrote it - and which model.
+JudgeGPT is a live, crowdsourced experiment that puts human perception to the test. You read a news fragment, rate it on two axes, and immediately find out whether a human or a machine wrote it - and which model. **[Project overview](https://aloth.github.io/JudgeGPT/)**
 
 ### 👉 [**Take the challenge - test your detection skills**](https://judgegpt.streamlit.app/)
 

@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.3] - 2026-12-01
+
+### Added
+- Vector project icon (`docs/assets/logo.svg`), brand asset license (`docs/assets/LICENSE.md`), landing page favicon, and Streamlit page icon in `app.py`.
+- Live dark-mode screenshot of `judgegpt.streamlit.app` (`docs/assets/judgegpt-live-preview.jpg`), standalone README browser preview (`docs/assets/readme-preview.png`), and Open Graph/Twitter preview (`docs/assets/social-preview.jpg`).
+
+### Changed
+- Moved the hero CTA buttons above the browser preview on the landing page (`docs/index.html`), added the canonical link, Twitter Card metadata, and free Offer JSON-LD metadata, and linked the project landing page in `README.md`.
+- Trimmed the README badge row and added a citation and star note; removed the superseded wide banner image.
+- `CITATION.cff` declares version 1.3.3.
+
 ## [1.3.2] - 2026-09-30
 
 Documentation release. No code or data changes.

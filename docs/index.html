@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JudgeGPT &amp; RogueGPT: AI News Authenticity Research Platform</title>
 <meta name="description" content="Can humans tell AI-generated news from real journalism? JudgeGPT evaluates human perception. RogueGPT generates controlled stimuli. Two ACM WWW 2026 papers.">
+<link rel="canonical" href="https://aloth.github.io/JudgeGPT/">
 <meta property="og:title" content="JudgeGPT &amp; RogueGPT: AI News Authenticity Research">
 <meta property="og:description" content="Empirical research on human susceptibility to AI-generated misinformation. ACM WebConf 2026.">
-<meta property="og:image" content="https://raw.githubusercontent.com/aloth/JudgeGPT/main/figures/judgegpt-human-vs-ai-news-authenticity-evaluation-wide.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aloth.github.io/JudgeGPT/">
+<meta property="og:image" content="https://aloth.github.io/JudgeGPT/assets/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JudgeGPT &amp; RogueGPT: AI News Authenticity Research">
+<meta name="twitter:description" content="Can humans tell AI-generated news from real journalism? Live empirical study and ACM WWW 2026 research platform.">
+<meta name="twitter:image" content="https://aloth.github.io/JudgeGPT/assets/social-preview.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,15 +23,21 @@
 :root{--bg:#0f0f14;--surface:#17171f;--border:#252530;--red:#ef4444;--orange:#f97316;--amber:#f59e0b;--green:#22c55e;--blue:#3b82f6;--purple:#a855f7;--cyan:#06b6d4;--text:#e4e4eb;--muted:#8888a0;--dimmed:#4a4a5e}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 50px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:900px;height:500px;background:radial-gradient(ellipse,rgba(239,68,68,0.08) 0%,rgba(168,85,247,0.05) 50%,transparent 70%);pointer-events:none}
-.hero-logo{width:64px;height:64px;border-radius:16px;margin-bottom:16px;box-shadow:0 12px 32px rgba(8,145,178,0.3)}
-.hero-label{font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--amber);font-weight:600;margin-bottom:16px}
-.hero h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:20px;letter-spacing:-0.02em}
+.hero{min-height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 24px 44px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:min(900px,100%);height:500px;background:radial-gradient(ellipse,rgba(8,145,178,0.12) 0%,rgba(239,68,68,0.06) 50%,transparent 70%);pointer-events:none}
+.hero-logo{width:58px;height:58px;border-radius:15px;margin-bottom:12px;box-shadow:0 12px 32px rgba(8,145,178,0.3)}
+.hero-label{font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--cyan);font-weight:600;margin-bottom:10px}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:800;line-height:1.1;margin-bottom:12px;letter-spacing:-0.02em;max-width:740px}
 .hero h1 .q{color:var(--red)}
-.hero p{font-size:clamp(1rem,2.5vw,1.2rem);color:var(--muted);max-width:600px;line-height:1.6;margin-bottom:32px}
-.hero-img{max-width:min(700px,90vw);width:100%;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,0.4);border:1px solid var(--border);margin-bottom:36px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero p{font-size:clamp(0.96rem,2.1vw,1.1rem);color:var(--muted);max-width:580px;line-height:1.55;margin-bottom:20px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.hero-img{max-width:min(700px,90vw);width:100%;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,0.4);border:1px solid var(--border)}
+.browser-frame{max-width:min(680px,100%);width:100%;background:#13161f;border:1px solid rgba(103,232,249,0.22);border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 22px 56px rgba(0,0,0,0.48)}
+.browser-bar{background:#1b1f2c;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.browser-dots{display:flex;gap:6px;flex-shrink:0}
+.browser-dots i{width:10px;height:10px;border-radius:50%;display:block}
+.browser-url{flex:1;background:#11131b;border:1px solid #2a2f40;border-radius:6px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser-shot{display:block;width:100%;height:auto}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:transform 0.2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-red{background:var(--red);color:#fff;box-shadow:0 4px 20px rgba(239,68,68,0.3)}
@@ -107,12 +120,13 @@ footer a{color:var(--muted);text-decoration:none}
   "applicationCategory": "https://schema.org/EducationalApplication",
   "operatingSystem": "Web browser",
   "author": { "@type": "Person", "name": "Alexander Loth", "url": "https://alexloth.com/" },
-  "image": "https://raw.githubusercontent.com/aloth/JudgeGPT/main/figures/judgegpt-human-vs-ai-news-authenticity-evaluation-wide.png",
+  "image": "https://aloth.github.io/JudgeGPT/assets/social-preview.jpg",
   "description": "JudgeGPT is a crowdsourced research platform measuring how well humans detect AI-generated news. Paired with RogueGPT, which generates the controlled stimuli, it forms a two-part pipeline for empirical misinformation research.",
   "url": "https://aloth.github.io/JudgeGPT/",
   "codeRepository": "https://github.com/aloth/JudgeGPT",
   "license": "https://www.gnu.org/licenses/gpl-3.0",
   "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "identifier": "https://doi.org/10.5281/zenodo.18703384",
   "citation": [
     { "@type": "ScholarlyArticle", "name": "Industrialized Deception: The Collateral Effects of LLM-Generated Misinformation", "url": "https://arxiv.org/abs/2601.21963", "sameAs": "https://doi.org/10.1145/3774905.3795471" },
@@ -131,7 +145,6 @@ footer a{color:var(--muted);text-decoration:none}
   <div class="hero-label">ACM WebConf 2026 · Dubai</div>
   <h1>Can humans tell <span class="q">AI news</span> from real journalism<span class="q">?</span></h1>
   <p>A two-part research platform: RogueGPT generates controlled AI news stimuli. JudgeGPT measures whether humans can detect them. The answer might surprise you.</p>
-  <img src="https://raw.githubusercontent.com/aloth/JudgeGPT/main/figures/judgegpt-human-vs-ai-news-authenticity-evaluation-wide.png" alt="JudgeGPT research platform" class="hero-img" loading="eager">
   <div class="hero-cta">
     <a href="https://judgegpt.streamlit.app/" class="btn btn-red">🔬 Try the Live Demo</a>
     <a href="https://arxiv.org/abs/2601.21963" class="btn btn-ghost">📄 Read the Papers</a>
@@ -139,6 +152,13 @@ footer a{color:var(--muted);text-decoration:none}
       <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       GitHub
     </a>
+  </div>
+  <div class="browser-frame" aria-label="JudgeGPT live Streamlit app screenshot">
+    <div class="browser-bar">
+      <div class="browser-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
+      <div class="browser-url">https://judgegpt.streamlit.app</div>
+    </div>
+    <img src="assets/judgegpt-live-preview.jpg" alt="JudgeGPT live web application screenshot" class="browser-shot" width="1280" height="656" loading="eager">
   </div>
 </section>
 
