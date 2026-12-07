@@ -115,7 +115,17 @@ celerybeat.pid
 
 # Environments
 .env
+.env.local
+.env*.local
 .venv
+
+# Next.js web app
+web/node_modules/
+web/.next/
+web/out/
+web/.env.local
+web/.env*.local
+web/tsconfig.tsbuildinfo
 env/
 venv/
 ENV/
