@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-07
+
+### Added
+- **JudgeGPT 2.0 web platform (`web/`):** Full Next.js 15 (React 19, TypeScript, Tailwind CSS v4) rewrite for the live public launch at `https://judgegpt.alexloth.com` (linked from the academic landing page `https://aloth.github.io/JudgeGPT/`).
+- **Daily Quiz & gamification:** Deterministic daily challenge sets, streak tracking, milestone cards, post-response ground-truth reveals, and challenge links backward-compatible with v1 tokens.
+- **Dynamic Open Graph share cards (`/api/og`):** Server-rendered score and challenge preview cards for social sharing.
+- **Verified open-license public-display compliance:** Strict filtering so publicly displayed human-written fragments carry verified Creative Commons metadata (`License`, `LicenseURL`, `Attribution`, `PublicDisplayAllowed: true`), with source attribution shown after reveal and a takedown/support contact at `support@alexloth.com`.
+- **Portable container deployment (`web/Dockerfile`):** Standalone Next.js production image ready for Docker and Azure Container Apps.
+- **CI web build job (`.github/workflows/ci.yml`):** Adds a Node 22 `npm ci && npm run build` check alongside the existing Python test suite.
+
+### Changed
+- `CITATION.cff` declares version `2.0.0` (`date-released: 2026-12-07`).
+- `README.md` documents JudgeGPT 2.0 (`web/`), `https://judgegpt.alexloth.com`, `support@alexloth.com`, Docker / Azure Container Apps deployment, and points to the frozen `v1-streamlit` branch / `v1.3.3` tag (served at `https://judgegpt.streamlit.app`) for exact 2026 paper reproduction.
+
 ## [1.3.3] - 2026-12-01
 
 ### Added
@@ -101,5 +115,7 @@ Documentation release. No code or data changes.
 ### Added
 - Post-response reveal, challenge mode, and social sharing score cards.
 
+[2.0.0]: https://github.com/aloth/JudgeGPT/releases/tag/v2.0.0
+[1.3.3]: https://github.com/aloth/JudgeGPT/releases/tag/v1.3.3
 [1.2.0]: https://github.com/aloth/JudgeGPT/releases/tag/v1.2.0
 [1.1.0]: https://github.com/aloth/JudgeGPT/releases/tag/v1.1.0

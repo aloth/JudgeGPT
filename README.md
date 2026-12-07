@@ -2,7 +2,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2601.21963-B31B1B.svg)](https://arxiv.org/abs/2601.21963)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18703384.svg)](https://doi.org/10.5281/zenodo.18703384)
-[![Participate in Survey](https://img.shields.io/badge/Participate-Survey-brightgreen.svg)](https://judgegpt.streamlit.app/)
+[![Participate in Survey](https://img.shields.io/badge/Launch-JudgeGPT%202.0-brightgreen.svg)](https://judgegpt.alexloth.com/)
 [![CI](https://github.com/aloth/JudgeGPT/actions/workflows/ci.yml/badge.svg)](https://github.com/aloth/JudgeGPT/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
@@ -18,9 +18,9 @@
 
 JudgeGPT is a live, crowdsourced experiment that puts human perception to the test. You read a news fragment, rate it on two axes, and immediately find out whether a human or a machine wrote it - and which model. **[Project overview](https://aloth.github.io/JudgeGPT/)**
 
-### 👉 [**Take the challenge - test your detection skills**](https://judgegpt.streamlit.app/)
+### 👉 [**Take the challenge - test your detection skills on JudgeGPT 2.0**](https://judgegpt.alexloth.com/)
 
-*Takes 2 minutes. No signup. Every response feeds an openly archived research dataset linked to controlled generation parameters.*
+*Takes 2 minutes. No signup. Every response feeds an openly archived research dataset linked to controlled generation parameters. Looking for the frozen 2026 study build? See [`v1-streamlit`](https://github.com/aloth/JudgeGPT/tree/v1-streamlit) / [`v1.3.3`](https://github.com/aloth/JudgeGPT/releases/tag/v1.3.3) (live archive: [`judgegpt.streamlit.app`](https://judgegpt.streamlit.app/)).*
 
 | | |
 |:---|:---|
@@ -28,6 +28,17 @@ JudgeGPT is a live, crowdsourced experiment that puts human perception to the te
 | **Dual-axis judgments** | 2,546 |
 | **Stimulus configurations** | 10 models, 6 providers, 4 languages |
 | **Languages** | English, German, French, Spanish |
+
+## JudgeGPT 2.0
+
+JudgeGPT 2.0 moves the live public platform (`web/`) to **Next.js 15** (React 19, TypeScript, Tailwind CSS v4) while keeping the shared MongoDB schema and scientific evaluation instrument intact:
+
+- **Live platform & academic entry point:** Deployed at **[judgegpt.alexloth.com](https://judgegpt.alexloth.com)** and linked from the academic landing page **[aloth.github.io/JudgeGPT](https://aloth.github.io/JudgeGPT/)**.
+- **Daily Quiz & gamification:** Deterministic daily 5-fragment quizzes across 4 languages (EN/DE/FR/ES), streak counters, accuracy badges, post-response reveals, and URL-encoded challenge links.
+- **Dynamic `/api/og` share cards:** Server-rendered Open Graph preview cards for sharing scores and challenge links on social platforms.
+- **Verified Creative Commons public-display compliance:** Publicly displayed human-written fragments are filtered to verified open-license sources (`PublicDisplayAllowed: true`) carrying explicit Creative Commons license metadata, source links, and creator attribution. For web app support or content takedown requests, contact **[support@alexloth.com](mailto:support@alexloth.com)**.
+- **Portable container deployment:** Ships with a multi-stage standalone `web/Dockerfile` suitable for local Docker runs or Azure Container Apps.
+- **2026 paper reproducibility (`v1-streamlit`):** The original Streamlit study instrument used for all 2026 papers is frozen on branch [`v1-streamlit`](https://github.com/aloth/JudgeGPT/tree/v1-streamlit) (and tag [`v1.3.3`](https://github.com/aloth/JudgeGPT/releases/tag/v1.3.3)), and [`judgegpt.streamlit.app`](https://judgegpt.streamlit.app/) stays pinned to `v1-streamlit` so published paper links remain reproducible.
 
 ## The Research Mandate: Why JudgeGPT Exists
 
@@ -131,8 +142,9 @@ These mechanisms are not incidental: longer sessions and higher participant coun
 
 | **Audience** | **Primary Goal** | **Action** |
 |:---|:---|:---|
-| **General Public** | Test your ability to spot AI-generated news and contribute to our dataset. | **[Participate in the Survey](https://judgegpt.streamlit.app/)** |
+| **General Public** | Test your ability to spot AI-generated news and contribute to our dataset. | **[Launch JudgeGPT 2.0](https://judgegpt.alexloth.com/)** / **[Legacy 2026 Study (v1)](https://judgegpt.streamlit.app/)** |
 | **Researchers** | Understand, cite, or collaborate on this research. | **[Read the Paper](https://arxiv.org/abs/2404.03021)** / **[Contact Us](mailto:alexander.loth@stud.fra-uas.de)** / **[Citation](#citation)** |
+| **Web Support / Takedown** | Report web app issues or request content removal. | **[support@alexloth.com](mailto:support@alexloth.com)** |
 | **Developers** | Contribute code, fix bugs, or suggest features. | **[Fork the Repo](https://github.com/aloth/JudgeGPT/fork)** / **[Open an Issue](https://github.com/aloth/JudgeGPT/issues)** |
 | **Educators** | Use JudgeGPT in courses on media literacy or AI ethics. | Share challenge links with students for in-class exercises |
 
@@ -150,12 +162,31 @@ All responses are treated confidentially and reported in anonymized, aggregated 
 
 | Component | Technology | Purpose |
 |:---|:---|:---|
-| **Frontend** | Streamlit (Python) | Primary survey interface |
-| **Backend** | Python (`app.py`) | Application logic, scoring, challenge encoding |
+| **Web Platform (2.0)** | Next.js 15, React 19, TypeScript (`web/`) | Primary public evaluation app, Daily Quiz, `/api/og` share cards |
+| **Legacy Study App (v1)** | Streamlit / Python (`app.py`, branch `v1-streamlit`) | Frozen 2026 paper reproduction instrument |
 | **Database** | MongoDB Atlas | Fragment storage, participant data, response collection |
-| **Stimulus Engine** | [RogueGPT](https://github.com/aloth/RogueGPT) | Controlled fragment generation (CLI, MCP, Web UI) |
+| **Stimulus Engine** | [RogueGPT](https://github.com/aloth/RogueGPT) | Controlled fragment generation and open-license RSS ingestion (Web Studio, CLI, MCP) |
 
 ### Local Installation
+
+#### JudgeGPT 2.0 (Next.js 15, recommended)
+
+```bash
+git clone https://github.com/aloth/JudgeGPT.git
+cd JudgeGPT/web
+npm ci
+# Set MONGODB_URI in web/.env.local
+npm run dev
+```
+
+Or build and run with Docker (also used for Azure Container Apps deployment):
+
+```bash
+docker build -t judgegpt-web ./web
+docker run -p 3000:3000 -e MONGODB_URI="mongodb+srv://..." judgegpt-web
+```
+
+#### Legacy Streamlit App (`v1-streamlit` / `v1.3.3` reproduction)
 
 ```bash
 git clone https://github.com/aloth/JudgeGPT.git
@@ -172,7 +203,7 @@ Configure MongoDB credentials in `.streamlit/secrets.toml`:
 connection = "mongodb+srv://user:pass@cluster.mongodb.net/..."
 ```
 
-Run the application:
+Run the legacy application:
 
 ```bash
 streamlit run app.py
