@@ -16,8 +16,9 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# Python packaging build dirs (root-anchored so web/src/lib/ is never ignored)
+/lib/
+/lib64/
 parts/
 sdist/
 var/
