@@ -26,10 +26,10 @@ export function AcademicFooter({ lang = "en" }: AcademicFooterProps) {
             <Mail className="h-3.5 w-3.5 text-slate-400" />
             <span>{t.footerTakedownLabel}</span>
             <a
-              href="mailto:home@alexloth.com?subject=JudgeGPT%202.0%20Copyright%20%2F%20Takedown%20Notice"
+              href="mailto:support@alexloth.com?subject=JudgeGPT%202.0%20Copyright%20%2F%20Takedown%20Notice"
               className="font-semibold text-cyan-800 underline decoration-cyan-300 underline-offset-2 hover:text-cyan-950"
             >
-              home@alexloth.com
+              support@alexloth.com
             </a>
           </span>
         </div>
