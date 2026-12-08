@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    name: Install, import & challenge-link tests
+    name: Redirect stub & landing page tests
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -23,16 +23,16 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
 
-      # Smoke test: a stranger cloning the repo must be able to install it.
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pytest
 
-      # Catches syntax errors and missing imports in app.py.
-      - name: Import smoke test
-        run: python -c "import app; print('app.py imports cleanly')"
+      - name: Syntax and import smoke test for app.py
+        run: |
+          python -m py_compile app.py
+          python -c "import app; assert callable(app.render_redirect_page); print('app.py imports cleanly')"
 
       - name: Run tests
         run: pytest tests/ -v

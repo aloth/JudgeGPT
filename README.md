@@ -1,13 +1,13 @@
 # <img src="docs/assets/logo.svg" alt="" width="34" align="absmiddle"> JudgeGPT: An Empirical Platform for Evaluating News Authenticity in the Age of AI
 
-[![arXiv](https://img.shields.io/badge/arXiv-2601.21963-B31B1B.svg)](https://arxiv.org/abs/2601.21963)
+[![ACM WWW '26](https://img.shields.io/badge/ACM%20WWW%20'26-10.1145%2F3774905.3795832-0085CA.svg)](https://doi.org/10.1145/3774905.3795832)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18703384.svg)](https://doi.org/10.5281/zenodo.18703384)
-[![Participate in Survey](https://img.shields.io/badge/Launch-JudgeGPT%202.0-brightgreen.svg)](https://judgegpt.alexloth.com/)
+[![Launch JudgeGPT 2.0](https://img.shields.io/badge/Launch-JudgeGPT%202.0-brightgreen.svg)](https://judgegpt.alexloth.com/)
 [![CI](https://github.com/aloth/JudgeGPT/actions/workflows/ci.yml/badge.svg)](https://github.com/aloth/JudgeGPT/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 <p align="center">
-  <img src="docs/assets/readme-preview.png" alt="JudgeGPT - Live Streamlit evaluation interface" width="760">
+  <img src="docs/assets/preview-v2.png" alt="JudgeGPT 2.0 - Live Next.js evaluation interface" width="760">
 </p>
 
 > **If JudgeGPT is useful for your research, please [cite the papers](#citation) and star the repository.** GitHub's "Cite this repository" button in the sidebar gives the reference in APA and BibTeX.
@@ -20,7 +20,7 @@ JudgeGPT is a live, crowdsourced experiment that puts human perception to the te
 
 ### 👉 [**Take the challenge - test your detection skills on JudgeGPT 2.0**](https://judgegpt.alexloth.com/)
 
-*Takes 2 minutes. No signup. Every response feeds an openly archived research dataset linked to controlled generation parameters. Looking for the frozen 2026 study build? See [`v1-streamlit`](https://github.com/aloth/JudgeGPT/tree/v1-streamlit) / [`v1.3.3`](https://github.com/aloth/JudgeGPT/releases/tag/v1.3.3) (live archive: [`judgegpt.streamlit.app`](https://judgegpt.streamlit.app/)).*
+*Takes 2 minutes. No signup. Every response feeds an openly archived research dataset linked to controlled generation parameters. Looking for the frozen 2026 study build? See [`v1-streamlit`](https://github.com/aloth/JudgeGPT/tree/v1-streamlit) / [`v1.3.3`](https://github.com/aloth/JudgeGPT/releases/tag/v1.3.3) (`judgegpt.streamlit.app` redirects directly to JudgeGPT 2.0).*
 
 | | |
 |:---|:---|

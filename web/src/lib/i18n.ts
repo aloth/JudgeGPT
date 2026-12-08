@@ -15,6 +15,17 @@ export interface Translations {
   navLeaderboard: string;
   navProfile: string;
   navPaper: string;
+  papersModalTitle: string;
+  papersModalSub: string;
+  papersSectionTitle: string;
+  papersDatasetTitle: string;
+  papersCopyBibtex: string;
+  papersCopied: string;
+  papersShowBibtex: string;
+  papersHideBibtex: string;
+  papersAllPublications: string;
+  papersGithubRepo: string;
+  papersClose: string;
   statParticipants: string;
   statJudgments: string;
   statFragments: string;
@@ -161,7 +172,18 @@ export const DICTIONARY: Record<LangCode, Translations> = {
     navPlay: "Play",
     navLeaderboard: "Leaderboard",
     navProfile: "Research Profile",
-    navPaper: "Paper",
+    navPaper: "Papers & Cite",
+    papersModalTitle: "Papers & Citations",
+    papersModalSub: "Peer-reviewed 2026 JudgeGPT publications and open Zenodo dataset with ready-to-copy BibTeX.",
+    papersSectionTitle: "Peer-Reviewed Papers (2026)",
+    papersDatasetTitle: "Open Research Dataset",
+    papersCopyBibtex: "Copy BibTeX",
+    papersCopied: "Copied!",
+    papersShowBibtex: "Show BibTeX",
+    papersHideBibtex: "Hide BibTeX",
+    papersAllPublications: "All publications",
+    papersGithubRepo: "JudgeGPT on GitHub",
+    papersClose: "Close",
     statParticipants: "Participants",
     statJudgments: "Judgments",
     statFragments: "Fragments",
@@ -345,7 +367,18 @@ export const DICTIONARY: Record<LangCode, Translations> = {
     navPlay: "Spielen",
     navLeaderboard: "Bestenliste",
     navProfile: "Forschungsprofil",
-    navPaper: "Paper",
+    navPaper: "Paper & Zitieren",
+    papersModalTitle: "Publikationen & Zitieren",
+    papersModalSub: "Peer-reviewte JudgeGPT-Publikationen (2026) und offener Zenodo-Datensatz mit BibTeX.",
+    papersSectionTitle: "Peer-Reviewte Publikationen (2026)",
+    papersDatasetTitle: "Offener Forschungsdatensatz",
+    papersCopyBibtex: "BibTeX kopieren",
+    papersCopied: "Kopiert!",
+    papersShowBibtex: "BibTeX anzeigen",
+    papersHideBibtex: "BibTeX ausblenden",
+    papersAllPublications: "Alle Publikationen",
+    papersGithubRepo: "JudgeGPT auf GitHub",
+    papersClose: "Schließen",
     statParticipants: "Teilnehmende",
     statJudgments: "Bewertungen",
     statFragments: "Fragmente",
@@ -529,7 +562,18 @@ export const DICTIONARY: Record<LangCode, Translations> = {
     navPlay: "Jouer",
     navLeaderboard: "Classement",
     navProfile: "Profil Recherche",
-    navPaper: "Article",
+    navPaper: "Articles & Citer",
+    papersModalTitle: "Publications & Citations",
+    papersModalSub: "Articles évalués par des pairs (2026) et jeu de données ouvert Zenodo avec BibTeX.",
+    papersSectionTitle: "Articles évalués par des pairs (2026)",
+    papersDatasetTitle: "Jeu de données ouvert",
+    papersCopyBibtex: "Copier BibTeX",
+    papersCopied: "Copié !",
+    papersShowBibtex: "Afficher BibTeX",
+    papersHideBibtex: "Masquer BibTeX",
+    papersAllPublications: "Toutes les publications",
+    papersGithubRepo: "JudgeGPT sur GitHub",
+    papersClose: "Fermer",
     statParticipants: "Participants",
     statJudgments: "Évaluations",
     statFragments: "Extraits",
@@ -712,7 +756,18 @@ export const DICTIONARY: Record<LangCode, Translations> = {
     navPlay: "Jugar",
     navLeaderboard: "Ranking",
     navProfile: "Perfil",
-    navPaper: "Paper",
+    navPaper: "Artículos y Citar",
+    papersModalTitle: "Artículos y Citas",
+    papersModalSub: "Publicaciones revisadas por pares (2026) y conjunto de datos abierto en Zenodo con BibTeX.",
+    papersSectionTitle: "Artículos revisados por pares (2026)",
+    papersDatasetTitle: "Conjunto de datos abierto",
+    papersCopyBibtex: "Copiar BibTeX",
+    papersCopied: "¡Copiado!",
+    papersShowBibtex: "Mostrar BibTeX",
+    papersHideBibtex: "Ocultar BibTeX",
+    papersAllPublications: "Todas las publicaciones",
+    papersGithubRepo: "JudgeGPT en GitHub",
+    papersClose: "Cerrar",
     statParticipants: "Participantes",
     statJudgments: "Evaluaciones",
     statFragments: "Fragmentos",

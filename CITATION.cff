@@ -12,12 +12,12 @@ authors:
     given-names: Marc-Oliver
     orcid: "https://orcid.org/0000-0001-5241-3809"
 repository-code: "https://github.com/aloth/JudgeGPT"
-url: "https://github.com/aloth/JudgeGPT"
+url: "https://judgegpt.alexloth.com"
 version: "2.0.0"
-date-released: "2026-12-07"
+date-released: "2026-12-08"
 license: GPL-3.0
 references:
-  - type: article
+  - type: conference-paper
     title: >
       Eroding the Truth-Default: A Causal Analysis of Human Susceptibility to
       Foundation Model Hallucinations and Disinformation in the Wild
@@ -28,11 +28,18 @@ references:
         given-names: Martin
       - family-names: Pahl
         given-names: Marc-Oliver
-    collection-title: "Companion Proceedings of the ACM Web Conference 2026 (WWW '26 Companion)"
+    collection-title: "Companion Proceedings of the ACM Web Conference 2026 (WWW '26)"
     year: 2026
+    month: 6
+    publisher:
+      name: ACM
     start: 1125
     end: 1132
     doi: "10.1145/3774905.3795832"
+    url: "https://arxiv.org/abs/2601.22871"
+    identifiers:
+      - type: other
+        value: "arXiv:2601.22871"
   - type: conference-paper
     title: >
       Can Humans Tell? A Dual-Axis Study of Human Perception of
@@ -44,11 +51,18 @@ references:
         given-names: Martin
       - family-names: Pahl
         given-names: Marc-Oliver
-    collection-title: "18th ACM Web Science Conference (WebSci Companion '26)"
+    collection-title: "Companion Publication of the 18th ACM Web Science Conference (WebSci '26)"
     year: 2026
+    month: 5
+    publisher:
+      name: ACM
     start: 34
     end: 39
     doi: "10.1145/3795513.3807431"
+    url: "https://arxiv.org/abs/2604.03755"
+    identifiers:
+      - type: other
+        value: "arXiv:2604.03755"
   - type: conference-paper
     title: >
       Interrupting the Chain: Human Perception of AI-Generated Disinformation
@@ -60,30 +74,44 @@ references:
         given-names: Martin
       - family-names: Pahl
         given-names: Marc-Oliver
-    collection-title: "INFORMATIK 2026, Lecture Notes in Informatics (LNI)"
+    collection-title: "INFORMATIK 2026: Digitale Resilienz, Lecture Notes in Informatics (LNI), Vol. P-384"
     year: 2026
     publisher:
       name: "Gesellschaft fuer Informatik"
+    start: 321
+    end: 330
+    doi: "10.18420/inf2026_22"
     url: "https://arxiv.org/abs/2608.21389"
     identifiers:
       - type: other
         value: "arXiv:2608.21389"
-  - type: data
+  - type: conference-paper
     title: >
-      JudgeGPT Human Perception Data: Dual-Axis Judgments of
-      AI-Generated News
+      The Indistinguishability Threshold: Measuring Cognitive Vulnerabilities
+      to AI-Generated Disinformation
     authors:
       - family-names: Loth
         given-names: Alexander
-      - family-names: Kappes
-        given-names: Martin
-      - family-names: Pahl
-        given-names: Marc-Oliver
+    collection-title: "Companion Publication of the 18th ACM Web Science Conference (WebSci '26 PhD Symposium)"
+    year: 2026
+    month: 5
+    publisher:
+      name: ACM
+    start: 79
+    end: 82
+    doi: "10.1145/3795513.3807421"
+  - type: data
+    title: >
+      JudgeGPT Human Perception Data: Dual-Axis Judgments of
+      AI-Generated Disinformation
+    authors:
+      - family-names: Loth
+        given-names: Alexander
     publisher:
       name: Zenodo
     year: 2026
     version: "1.2.1"
-    doi: "10.5281/zenodo.18703384"
+    doi: "10.5281/zenodo.23054089"
     identifiers:
       - type: doi
         value: "10.5281/zenodo.18703384"
@@ -93,7 +121,7 @@ references:
         description: "Zenodo version DOI (1.2.1)"
 preferred-citation:
   type: conference-paper
-  title: "Industrialized Deception: The Collateral Effects of LLM-Generated Misinformation on Digital Ecosystems"
+  title: "Eroding the Truth-Default: A Causal Analysis of Human Susceptibility to Foundation Model Hallucinations and Disinformation in the Wild"
   authors:
     - family-names: Loth
       given-names: Alexander
@@ -103,12 +131,12 @@ preferred-citation:
     - family-names: Pahl
       given-names: Marc-Oliver
       orcid: "https://orcid.org/0000-0001-5241-3809"
-  collection-title: "Companion Proceedings of the ACM Web Conference 2026 (WWW '26 Companion)"
+  collection-title: "Companion Proceedings of the ACM Web Conference 2026 (WWW '26)"
   year: 2026
   month: 6
   publisher:
     name: ACM
-  location:
-    name: "Dubai, United Arab Emirates"
-  doi: "10.1145/3774905.3795471"
-  url: "https://arxiv.org/abs/2601.21963"
+  start: 1125
+  end: 1132
+  doi: "10.1145/3774905.3795832"
+  url: "https://arxiv.org/abs/2601.22871"

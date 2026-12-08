@@ -3,55 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JudgeGPT &amp; RogueGPT: AI News Authenticity Research Platform</title>
-<meta name="description" content="Can humans tell AI-generated news from real journalism? JudgeGPT evaluates human perception. RogueGPT generates controlled stimuli. Two ACM WWW 2026 papers.">
+<title>JudgeGPT 2.0 &amp; RogueGPT: AI News Authenticity Research Platform</title>
+<meta name="description" content="Can humans tell AI-generated news from real journalism? JudgeGPT 2.0 evaluates human perception across four peer-reviewed 2026 papers and an open Zenodo dataset.">
 <link rel="canonical" href="https://aloth.github.io/JudgeGPT/">
-<meta property="og:title" content="JudgeGPT &amp; RogueGPT: AI News Authenticity Research">
-<meta property="og:description" content="Empirical research on human susceptibility to AI-generated misinformation. ACM WebConf 2026.">
+<meta property="og:title" content="JudgeGPT 2.0 &amp; RogueGPT: AI News Authenticity Research">
+<meta property="og:description" content="Empirical research on human susceptibility to AI-generated disinformation. ACM WWW '26, ACM WebSci '26, and GI INFORMATIK 2026.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aloth.github.io/JudgeGPT/">
 <meta property="og:image" content="https://aloth.github.io/JudgeGPT/assets/social-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="JudgeGPT &amp; RogueGPT: AI News Authenticity Research">
-<meta name="twitter:description" content="Can humans tell AI-generated news from real journalism? Live empirical study and ACM WWW 2026 research platform.">
+<meta name="twitter:title" content="JudgeGPT 2.0 &amp; RogueGPT: AI News Authenticity Research">
+<meta name="twitter:description" content="Can humans tell AI-generated news from real journalism? Play JudgeGPT 2.0 and explore four peer-reviewed 2026 papers plus the open Zenodo dataset.">
 <meta name="twitter:image" content="https://aloth.github.io/JudgeGPT/assets/social-preview.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0f0f14;--surface:#17171f;--border:#252530;--red:#ef4444;--orange:#f97316;--amber:#f59e0b;--green:#22c55e;--blue:#3b82f6;--purple:#a855f7;--cyan:#06b6d4;--text:#e4e4eb;--muted:#8888a0;--dimmed:#4a4a5e}
+:root{--bg:#0f0f14;--surface:#17171f;--border:#252530;--red:#ef4444;--orange:#f97316;--amber:#f59e0b;--green:#22c55e;--blue:#3b82f6;--purple:#a855f7;--cyan:#06b6d4;--text:#e4e4eb;--muted:#8888a0;--dimmed:#6b6b84}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
 .hero{min-height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 24px 44px;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:min(900px,100%);height:500px;background:radial-gradient(ellipse,rgba(8,145,178,0.12) 0%,rgba(239,68,68,0.06) 50%,transparent 70%);pointer-events:none}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:min(900px,100%);height:500px;background:radial-gradient(ellipse,rgba(8,145,178,0.14) 0%,rgba(239,68,68,0.06) 50%,transparent 70%);pointer-events:none}
 .hero-logo{width:58px;height:58px;border-radius:15px;margin-bottom:12px;box-shadow:0 12px 32px rgba(8,145,178,0.3)}
 .hero-label{font-size:12px;text-transform:uppercase;letter-spacing:0.1em;color:var(--cyan);font-weight:600;margin-bottom:10px}
-.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:800;line-height:1.1;margin-bottom:12px;letter-spacing:-0.02em;max-width:740px}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:800;line-height:1.1;margin-bottom:12px;letter-spacing:-0.02em;max-width:760px}
 .hero h1 .q{color:var(--red)}
-.hero p{font-size:clamp(0.96rem,2.1vw,1.1rem);color:var(--muted);max-width:580px;line-height:1.55;margin-bottom:20px}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
-.hero-img{max-width:min(700px,90vw);width:100%;border-radius:14px;box-shadow:0 24px 80px rgba(0,0,0,0.4);border:1px solid var(--border)}
-.browser-frame{max-width:min(680px,100%);width:100%;background:#13161f;border:1px solid rgba(103,232,249,0.22);border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 22px 56px rgba(0,0,0,0.48)}
+.hero p{font-size:clamp(0.96rem,2.1vw,1.08rem);color:var(--muted);max-width:640px;line-height:1.58;margin-bottom:20px}
+.hero-note{font-size:0.82rem;color:var(--dimmed);max-width:620px;margin-bottom:22px;line-height:1.5}
+.hero-note a{color:var(--cyan);text-decoration:none}
+.hero-note a:hover{text-decoration:underline}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:16px}
+.browser-frame{max-width:min(760px,100%);width:100%;background:#13161f;border:1px solid rgba(103,232,249,0.22);border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 22px 56px rgba(0,0,0,0.48)}
 .browser-bar{background:#1b1f2c;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
 .browser-dots{display:flex;gap:6px;flex-shrink:0}
 .browser-dots i{width:10px;height:10px;border-radius:50%;display:block}
 .browser-url{flex:1;background:#11131b;border:1px solid #2a2f40;border-radius:6px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .browser-shot{display:block;width:100%;height:auto}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:transform 0.2s}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-weight:600;font-size:0.95rem;text-decoration:none;transition:transform 0.2s,border-color 0.2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-red{background:var(--red);color:#fff;box-shadow:0 4px 20px rgba(239,68,68,0.3)}
 .btn-ghost{background:rgba(255,255,255,0.06);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:rgba(103,232,249,0.45)}
 .btn svg{width:18px;height:18px;fill:currentColor}
 
 /* Pipeline */
-.pipeline{padding:80px 24px;text-align:center}
+.pipeline{padding:72px 24px;text-align:center}
 .pipeline h2{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;margin-bottom:40px}
-.pipe-flow{display:flex;align-items:stretch;justify-content:center;gap:0;max-width:900px;margin:0 auto;flex-wrap:wrap}
+.pipe-flow{display:flex;align-items:stretch;justify-content:center;gap:0;max-width:940px;margin:0 auto;flex-wrap:wrap}
 .pipe-step{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 22px;flex:1;min-width:200px;position:relative;transition:border-color 0.2s}
 .pipe-step:hover{border-color:var(--purple)}
 .pipe-step .num{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--purple);color:#fff;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.pipe-step .icon{font-size:36px;margin-bottom:12px;margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:44px}
+.pipe-step .icon{font-size:34px;margin-bottom:12px;margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:44px}
 .pipe-step .icon img{width:44px;height:44px;border-radius:11px;display:block;box-shadow:0 6px 16px rgba(0,0,0,0.35)}
 .pipe-step h3{font-size:1rem;font-weight:700;margin-bottom:4px}
 .pipe-step .repo{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--cyan);margin-bottom:8px}
@@ -59,82 +62,131 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
 .pipe-arrow{display:flex;align-items:center;color:var(--dimmed);font-size:28px;padding:0 8px}
 
 /* Stats */
-.stats{padding:40px 24px;display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
-.stat{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 28px;min-width:120px}
+.stats{padding:36px 24px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+.stat{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 26px;min-width:128px}
 .stat .num{font-size:1.6rem;font-weight:800}
 .stat .num.red{color:var(--red)}.stat .num.purple{color:var(--purple)}.stat .num.amber{color:var(--amber)}.stat .num.green{color:var(--green)}.stat .num.blue{color:var(--blue)}
-.stat .label{font-size:0.75rem;color:var(--dimmed);margin-top:4px;text-transform:uppercase;letter-spacing:0.04em}
+.stat .label{font-size:0.75rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.04em}
 
 /* Papers */
-.papers{padding:80px 24px}
-.papers h2{text-align:center;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;margin-bottom:48px}
-.paper-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:900px;margin:0 auto}
-.paper-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color 0.2s,transform 0.2s}
-.paper-card:hover{border-color:var(--red);transform:translateY(-3px)}
-.paper-card img{width:100%;height:180px;object-fit:cover;border-bottom:1px solid var(--border)}
-.paper-card .body{padding:20px}
-.paper-card .venue{font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--amber);font-weight:600;margin-bottom:8px}
-.paper-card h3{font-size:0.95rem;font-weight:700;line-height:1.4;margin-bottom:8px}
-.paper-card p{color:var(--muted);font-size:0.85rem;line-height:1.5;margin-bottom:12px}
-.paper-card .links{display:flex;gap:8px;flex-wrap:wrap}
-.paper-card .links a{font-size:0.8rem;color:var(--cyan);text-decoration:none;padding:4px 10px;border:1px solid var(--border);border-radius:6px;transition:border-color 0.2s}
-.paper-card .links a:hover{border-color:var(--cyan)}
+.papers{padding:72px 24px}
+.papers h2{text-align:center;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;margin-bottom:12px}
+.papers-sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 40px;font-size:0.95rem;line-height:1.55}
+.paper-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;max-width:960px;margin:0 auto}
+.paper-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color 0.2s,transform 0.2s}
+.paper-card:hover{border-color:var(--cyan);transform:translateY(-3px)}
+.paper-card .venue{font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--amber);font-weight:700;margin-bottom:8px}
+.paper-card h3{font-size:0.98rem;font-weight:700;line-height:1.42;margin-bottom:8px;color:#fff}
+.paper-card .authors{font-size:0.8rem;color:var(--cyan);margin-bottom:6px;font-weight:500}
+.paper-card p{color:var(--muted);font-size:0.84rem;line-height:1.52;margin-bottom:14px}
+.paper-card .doi-line{font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--dimmed);margin-bottom:14px}
+.paper-card .links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.paper-card .links a,.copy-btn{font-size:0.78rem;font-weight:600;color:var(--cyan);text-decoration:none;padding:5px 11px;border:1px solid var(--border);border-radius:6px;background:rgba(255,255,255,0.02);transition:border-color 0.2s,background 0.2s;cursor:pointer;font-family:inherit}
+.paper-card .links a:hover,.copy-btn:hover{border-color:var(--cyan);background:rgba(6,182,212,0.08)}
+.copy-btn.copied{border-color:var(--green);color:var(--green)}
+
+.dataset-banner{max-width:960px;margin:24px auto 0;background:linear-gradient(135deg,rgba(34,197,94,0.08),rgba(6,182,212,0.08));border:1px solid rgba(34,197,94,0.28);border-radius:14px;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.dataset-banner .tag{font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--green);font-weight:700;margin-bottom:6px}
+.dataset-banner h3{font-size:1rem;font-weight:700;margin-bottom:4px;color:#fff}
+.dataset-banner p{font-size:0.84rem;color:var(--muted);line-height:1.5;max-width:620px}
+.dataset-banner .links{display:flex;gap:8px;flex-wrap:wrap}
+.dataset-banner .links a{font-size:0.8rem;font-weight:600;color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;background:rgba(34,197,94,0.2);border:1px solid rgba(34,197,94,0.45)}
+.dataset-banner .links a:hover{background:rgba(34,197,94,0.32)}
+
+/* BibTeX */
+.cite-box{max-width:960px;margin:28px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.cite-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);background:#1b1b25}
+.cite-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.cite-tab{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:5px 10px;font-size:0.76rem;font-weight:600;cursor:pointer;font-family:inherit}
+.cite-tab.active{background:var(--cyan);border-color:var(--cyan);color:#081018}
+.cite-pre{padding:16px 18px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:1.58;color:#d6def2}
 
 /* Two repos */
-.repos{padding:80px 24px}
-.repos h2{text-align:center;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;margin-bottom:48px}
-.repo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:800px;margin:0 auto}
+.repos{padding:72px 24px}
+.repos h2{text-align:center;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;margin-bottom:40px}
+.repo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:860px;margin:0 auto}
 .repo-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px 24px;transition:border-color 0.2s,transform 0.2s;text-decoration:none;color:var(--text);display:block}
 .repo-card:hover{border-color:var(--green);transform:translateY(-3px)}
 .repo-card .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.repo-card .top .icon{font-size:32px}
+.repo-card .top .icon{font-size:28px}
 .repo-card .top .name{font-size:1.1rem;font-weight:700}
-.repo-card .top .stars{margin-left:auto;color:var(--amber);font-size:0.85rem;font-weight:600}
-.repo-card p{color:var(--muted);font-size:0.9rem;line-height:1.5;margin-bottom:12px}
+.repo-card .top .badge{margin-left:auto;color:var(--cyan);font-size:0.75rem;font-weight:700;background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.3);border-radius:999px;padding:3px 9px}
+.repo-card p{color:var(--muted);font-size:0.9rem;line-height:1.5;margin-bottom:14px}
 .repo-card .tech{display:flex;gap:6px;flex-wrap:wrap}
-.repo-card .tech span{font-size:0.7rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:4px;padding:3px 8px;color:var(--dimmed)}
+.repo-card .tech span{font-size:0.72rem;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:4px;padding:3px 8px;color:var(--muted)}
 
 /* CTA */
-.cta{padding:80px 24px;text-align:center;position:relative}
+.cta{padding:72px 24px;text-align:center;position:relative}
 .cta::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
 .cta h2{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;margin-bottom:12px}
-.cta p{color:var(--muted);font-size:1rem;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto}
-.cta-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta p{color:var(--muted);font-size:1rem;margin-bottom:28px;max-width:540px;margin-left:auto;margin-right:auto;line-height:1.55}
+.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 
-footer{border-top:1px solid var(--border);padding:24px;text-align:center;color:var(--dimmed);font-size:0.85rem}
+footer{border-top:1px solid var(--border);padding:24px;text-align:center;color:var(--dimmed);font-size:0.84rem;line-height:1.6}
 footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--cyan)}
 
-@media(max-width:600px){
+@media(max-width:640px){
   .pipe-flow{flex-direction:column;gap:16px}
   .pipe-arrow{transform:rotate(90deg);justify-content:center;padding:8px 0}
-  .stats{gap:16px}
-  .stat{min-width:100px;padding:14px 16px}
+  .stats{gap:14px}
+  .stat{min-width:108px;padding:14px 16px}
 }
 </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "JudgeGPT",
+  "name": "JudgeGPT 2.0",
   "alternateName": "JudgeGPT & RogueGPT Research Platform",
   "applicationCategory": "https://schema.org/EducationalApplication",
   "operatingSystem": "Web browser",
   "author": { "@type": "Person", "name": "Alexander Loth", "url": "https://alexloth.com/" },
   "image": "https://aloth.github.io/JudgeGPT/assets/social-preview.jpg",
-  "description": "JudgeGPT is a crowdsourced research platform measuring how well humans detect AI-generated news. Paired with RogueGPT, which generates the controlled stimuli, it forms a two-part pipeline for empirical misinformation research.",
-  "url": "https://aloth.github.io/JudgeGPT/",
+  "description": "JudgeGPT 2.0 is a Next.js 15 open-science platform measuring how well humans detect AI-generated news and disinformation, backed by four peer-reviewed 2026 papers and an open Zenodo perception dataset.",
+  "url": "https://judgegpt.alexloth.com",
   "codeRepository": "https://github.com/aloth/JudgeGPT",
   "license": "https://www.gnu.org/licenses/gpl-3.0",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "identifier": "https://doi.org/10.5281/zenodo.18703384",
+  "identifier": "https://doi.org/10.5281/zenodo.23054089",
   "citation": [
-    { "@type": "ScholarlyArticle", "name": "Industrialized Deception: The Collateral Effects of LLM-Generated Misinformation", "url": "https://arxiv.org/abs/2601.21963", "sameAs": "https://doi.org/10.1145/3774905.3795471" },
-    { "@type": "ScholarlyArticle", "name": "Eroding the Truth-Default: A Causal Analysis of Human Susceptibility to Foundation Model Hallucinations and Disinformation in the Wild", "url": "https://arxiv.org/abs/2601.22871", "sameAs": "https://doi.org/10.1145/3774905.3795832" },
-    { "@type": "ScholarlyArticle", "name": "Blessing or Curse? A Survey on the Impact of Generative AI on Fake News", "url": "https://arxiv.org/abs/2404.03021" },
-    { "@type": "Dataset", "name": "RogueGPT stimulus dataset", "url": "https://doi.org/10.5281/zenodo.18703137" }
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Eroding the Truth-Default: A Causal Analysis of Human Susceptibility to Foundation Model Hallucinations and Disinformation in the Wild",
+      "url": "https://arxiv.org/abs/2601.22871",
+      "sameAs": "https://doi.org/10.1145/3774905.3795832"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Can Humans Tell? A Dual-Axis Study of Human Perception of LLM-Generated News",
+      "url": "https://arxiv.org/abs/2604.03755",
+      "sameAs": "https://doi.org/10.1145/3795513.3807431"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Interrupting the Chain: Human Perception of AI-Generated Disinformation Through a Kill Chain Lens",
+      "url": "https://arxiv.org/abs/2608.21389",
+      "sameAs": "https://doi.org/10.18420/inf2026_22"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "The Indistinguishability Threshold: Measuring Cognitive Vulnerabilities to AI-Generated Disinformation",
+      "sameAs": "https://doi.org/10.1145/3795513.3807421"
+    },
+    {
+      "@type": "Dataset",
+      "name": "JudgeGPT Human Perception Data: Dual-Axis Judgments of AI-Generated Disinformation (v1.2.1)",
+      "url": "https://doi.org/10.5281/zenodo.23054089",
+      "sameAs": "https://doi.org/10.5281/zenodo.18703384"
+    }
   ],
-  "sameAs": ["https://doi.org/10.5281/zenodo.18703384", "https://github.com/aloth/RogueGPT", "https://judgegpt.streamlit.app/"]
+  "sameAs": [
+    "https://judgegpt.alexloth.com",
+    "https://doi.org/10.5281/zenodo.23054089",
+    "https://doi.org/10.5281/zenodo.18703384",
+    "https://github.com/aloth/RogueGPT"
+  ]
 }
 </script>
 </head>
@@ -142,32 +194,36 @@ footer a{color:var(--muted);text-decoration:none}
 
 <section class="hero">
   <img src="assets/logo.svg" alt="JudgeGPT logo" class="hero-logo" width="64" height="64">
-  <div class="hero-label">ACM WebConf 2026 · Dubai</div>
+  <div class="hero-label">JudgeGPT 2.0 · Next.js 15 Open Science Platform</div>
   <h1>Can humans tell <span class="q">AI news</span> from real journalism<span class="q">?</span></h1>
-  <p>A two-part research platform: RogueGPT generates controlled AI news stimuli. JudgeGPT measures whether humans can detect them. The answer might surprise you.</p>
+  <p>A two-part empirical research platform: RogueGPT generates controlled AI news stimuli, and JudgeGPT 2.0 measures whether humans can spot AI authorship and disinformation with instant ground-truth reveals, Daily News Quizzes, and crowd benchmarks.</p>
   <div class="hero-cta">
-    <a href="https://judgegpt.streamlit.app/" class="btn btn-red">🔬 Try the Live Demo</a>
-    <a href="https://arxiv.org/abs/2601.21963" class="btn btn-ghost">📄 Read the Papers</a>
+    <a href="https://judgegpt.alexloth.com" class="btn btn-red">Launch JudgeGPT 2.0</a>
+    <a href="#papers" class="btn btn-ghost">Papers &amp; BibTeX</a>
     <a href="https://github.com/aloth/JudgeGPT" class="btn btn-ghost">
-      <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
       GitHub
     </a>
   </div>
-  <div class="browser-frame" aria-label="JudgeGPT live Streamlit app screenshot">
+  <p class="hero-note">
+    Powered by Next.js 15 with Creative Commons open-license attribution. The original Streamlit implementation (v1.3.3) used for the 2026 study wave remains archived on branch
+    <a href="https://github.com/aloth/JudgeGPT/tree/v1-streamlit">v1-streamlit</a> for exact reproduction.
+  </p>
+  <div class="browser-frame" aria-label="JudgeGPT 2.0 web application screenshot">
     <div class="browser-bar">
       <div class="browser-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
-      <div class="browser-url">https://judgegpt.streamlit.app</div>
+      <div class="browser-url">https://judgegpt.alexloth.com</div>
     </div>
-    <img src="assets/judgegpt-live-preview.jpg" alt="JudgeGPT live web application screenshot" class="browser-shot" width="1280" height="656" loading="eager">
+    <img src="assets/preview-v2.png" alt="JudgeGPT 2.0 live Next.js web application screenshot" class="browser-shot" width="1440" height="900" loading="eager">
   </div>
 </section>
 
 <div class="stats">
-  <div class="stat"><div class="num red">3,278</div><div class="label">News Fragments</div></div>
+  <div class="stat"><div class="num red">3,278+</div><div class="label">News Fragments</div></div>
   <div class="stat"><div class="num purple">37</div><div class="label">Model Configs</div></div>
   <div class="stat"><div class="num amber">10</div><div class="label">AI Providers</div></div>
   <div class="stat"><div class="num green">4</div><div class="label">Languages</div></div>
-  <div class="stat"><div class="num blue">3</div><div class="label">Papers</div></div>
+  <div class="stat"><div class="num blue">4</div><div class="label">2026 Papers</div></div>
 </div>
 
 <section class="pipeline">
@@ -178,95 +234,144 @@ footer a{color:var(--muted);text-decoration:none}
       <div class="icon"><img src="https://aloth.github.io/RogueGPT/assets/logo.svg" alt="RogueGPT logo" width="44" height="44"></div>
       <h3>Generate</h3>
       <div class="repo">RogueGPT</div>
-      <p>Controlled AI news generation across 10 models, 4 languages, 5 journalistic styles.</p>
+      <p>Controlled AI news generation across 10 models, 4 languages, and 5 journalistic styles.</p>
     </div>
-    <div class="pipe-arrow">→</div>
+    <div class="pipe-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
     <div class="pipe-step">
       <div class="num">2</div>
-      <div class="icon">🗄️</div>
+      <div class="icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></div>
       <h3>Store</h3>
       <div class="repo">MongoDB Atlas</div>
-      <p>Full provenance metadata persisted with every fragment. Reproducible filtering by any variable.</p>
+      <p>Full provenance and Creative Commons license metadata persisted with every fragment.</p>
     </div>
-    <div class="pipe-arrow">→</div>
+    <div class="pipe-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
     <div class="pipe-step">
       <div class="num">3</div>
       <div class="icon"><img src="assets/logo.svg" alt="JudgeGPT logo" width="44" height="44"></div>
       <h3>Evaluate</h3>
-      <div class="repo">JudgeGPT</div>
-      <p>Humans judge authenticity in a controlled experiment. Confidence, reasoning, and demographics captured.</p>
+      <div class="repo">JudgeGPT 2.0</div>
+      <p>Dual-axis human evaluation in Next.js 15 with instant reveals, crowd benchmarks, and privacy-by-design.</p>
     </div>
-    <div class="pipe-arrow">→</div>
+    <div class="pipe-arrow" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
     <div class="pipe-step">
       <div class="num">4</div>
-      <div class="icon">📊</div>
+      <div class="icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
       <h3>Analyze</h3>
-      <div class="repo">Analysis Pipeline</div>
-      <p>Statistical analysis of human susceptibility across models, languages, and demographics.</p>
+      <div class="repo">Zenodo &amp; R/Python</div>
+      <p>Open perception datasets and reproducible statistical analysis of human susceptibility.</p>
     </div>
   </div>
 </section>
 
-<section class="papers">
-  <h2>Published research</h2>
+<section class="papers" id="papers">
+  <h2>Peer-reviewed 2026 research</h2>
+  <p class="papers-sub">Four peer-reviewed 2026 publications and the open Zenodo human perception dataset build directly on JudgeGPT.</p>
+
   <div class="paper-grid">
-    <div class="paper-card">
-      <img src="https://raw.githubusercontent.com/aloth/JudgeGPT/main/figures/webconf26-industrialized-deception.png" alt="Industrialized Deception paper" loading="lazy">
-      <div class="body">
-        <div class="venue">WWW '26 Companion · Dubai</div>
-        <h3>Industrialized Deception: The Collateral Effects of LLM-Generated Misinformation</h3>
-        <p>How LLM-generated misinformation disrupts digital platforms, trust networks, and information ecosystems at scale.</p>
-        <div class="links">
-          <a href="https://arxiv.org/abs/2601.21963">arXiv</a>
-          <a href="https://doi.org/10.1145/3774905.3795471">ACM DL</a>
-        </div>
+    <article class="paper-card">
+      <div>
+        <div class="venue">ACM WWW '26 Companion · pp. 1125-1132</div>
+        <h3>Eroding the Truth-Default: A Causal Analysis of Human Susceptibility to Foundation Model Hallucinations and Disinformation in the Wild</h3>
+        <div class="authors">Alexander Loth, Martin Kappes, Marc-Oliver Pahl</div>
+        <p>Causal analysis of human susceptibility to foundation model hallucinations and synthetic disinformation in real-world news judgment.</p>
+        <div class="doi-line">DOI: 10.1145/3774905.3795832</div>
       </div>
-    </div>
-    <div class="paper-card">
-      <img src="https://raw.githubusercontent.com/aloth/JudgeGPT/main/figures/webconf26-eroding-truth-default.png" alt="Eroding Truth Default paper" loading="lazy">
-      <div class="body">
-        <div class="venue">WWW '26 Companion · Dubai</div>
-        <h3>Eroding the Truth-Default: Human Susceptibility to Foundation Model Hallucinations</h3>
-        <p>Causal analysis of how humans perceive AI-generated news. Can they tell the difference? Spoiler: barely.</p>
-        <div class="links">
-          <a href="https://arxiv.org/abs/2601.22871">arXiv</a>
-          <a href="https://doi.org/10.1145/3774905.3795832">ACM DL</a>
-        </div>
+      <div class="links">
+        <a href="https://doi.org/10.1145/3774905.3795832">ACM DL / DOI</a>
+        <a href="https://arxiv.org/abs/2601.22871">arXiv</a>
+        <button type="button" class="copy-btn" data-cite="loth2026eroding">BibTeX</button>
       </div>
-    </div>
-    <div class="paper-card">
-      <img src="https://raw.githubusercontent.com/aloth/JudgeGPT/main/figures/judgegpt-ai-news-authenticity-evaluation-hero.png" alt="Blessing or Curse survey" loading="lazy">
-      <div class="body">
-        <div class="venue">Foundation Survey</div>
-        <h3>Blessing or Curse? A Survey on the Impact of Generative AI on Fake News</h3>
-        <p>The foundational literature survey that motivated this research program.</p>
-        <div class="links">
-          <a href="https://arxiv.org/abs/2404.03021">arXiv</a>
-        </div>
+    </article>
+
+    <article class="paper-card">
+      <div>
+        <div class="venue">ACM WebSci '26 Companion · pp. 34-39</div>
+        <h3>Can Humans Tell? A Dual-Axis Study of Human Perception of LLM-Generated News</h3>
+        <div class="authors">Alexander Loth, Martin Kappes, Marc-Oliver Pahl</div>
+        <p>Dual-axis evaluation separating perceived authorship (Human vs. Machine) from perceived veracity (Legitimate vs. Fake) across four languages.</p>
+        <div class="doi-line">DOI: 10.1145/3795513.3807431</div>
       </div>
+      <div class="links">
+        <a href="https://doi.org/10.1145/3795513.3807431">ACM DL / DOI</a>
+        <a href="https://arxiv.org/abs/2604.03755">arXiv</a>
+        <button type="button" class="copy-btn" data-cite="loth2026judgegptwebsci">BibTeX</button>
+      </div>
+    </article>
+
+    <article class="paper-card">
+      <div>
+        <div class="venue">GI INFORMATIK 2026 · LNI Vol. P-384, pp. 321-330</div>
+        <h3>Interrupting the Chain: Human Perception of AI-Generated Disinformation Through a Kill Chain Lens</h3>
+        <div class="authors">Alexander Loth, Martin Kappes, Marc-Oliver Pahl</div>
+        <p>Maps empirical human perception vulnerabilities onto a disinformation kill chain to identify concrete defensive interventions.</p>
+        <div class="doi-line">DOI: 10.18420/inf2026_22</div>
+      </div>
+      <div class="links">
+        <a href="https://doi.org/10.18420/inf2026_22">GI DL / DOI</a>
+        <a href="https://arxiv.org/abs/2608.21389">arXiv</a>
+        <button type="button" class="copy-btn" data-cite="loth2026killchaingi">BibTeX</button>
+      </div>
+    </article>
+
+    <article class="paper-card">
+      <div>
+        <div class="venue">ACM WebSci '26 PhD Symposium · pp. 79-82</div>
+        <h3>The Indistinguishability Threshold: Measuring Cognitive Vulnerabilities to AI-Generated Disinformation</h3>
+        <div class="authors">Alexander Loth</div>
+        <p>Research agenda synthesizing how modern LLMs cross the human indistinguishability threshold and how to measure cognitive resilience.</p>
+        <div class="doi-line">DOI: 10.1145/3795513.3807421</div>
+      </div>
+      <div class="links">
+        <a href="https://doi.org/10.1145/3795513.3807421">ACM DL / DOI</a>
+        <button type="button" class="copy-btn" data-cite="loth2026symposium">BibTeX</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="dataset-banner">
+    <div>
+      <div class="tag">Open Dataset · Zenodo v1.2.1</div>
+      <h3>JudgeGPT Human Perception Data: Dual-Axis Judgments of AI-Generated Disinformation (v1.2.1)</h3>
+      <p>Version DOI: <code>10.5281/zenodo.23054089</code> · Concept DOI: <code>10.5281/zenodo.18703384</code> (always resolves to the latest version).</p>
     </div>
+    <div class="links">
+      <a href="https://doi.org/10.5281/zenodo.23054089">Open on Zenodo</a>
+      <button type="button" class="copy-btn" data-cite="loth2026judgegptdata">Dataset BibTeX</button>
+    </div>
+  </div>
+
+  <div class="cite-box" id="bibtex">
+    <div class="cite-head">
+      <div class="cite-tabs" role="tablist" aria-label="Select BibTeX entry">
+        <button type="button" class="cite-tab active" data-tab="loth2026eroding">WWW '26</button>
+        <button type="button" class="cite-tab" data-tab="loth2026judgegptwebsci">WebSci '26</button>
+        <button type="button" class="cite-tab" data-tab="loth2026killchaingi">INFORMATIK '26</button>
+        <button type="button" class="cite-tab" data-tab="loth2026symposium">WebSci PhD</button>
+        <button type="button" class="cite-tab" data-tab="loth2026judgegptdata">Zenodo v1.2.1</button>
+      </div>
+      <button type="button" class="copy-btn" id="copy-active-bibtex">Copy BibTeX</button>
+    </div>
+    <pre class="cite-pre"><code id="bibtex-code"></code></pre>
   </div>
 </section>
 
 <section class="repos">
-  <h2>Two repos, one mission</h2>
+  <h2>Two repositories, one open-science mission</h2>
   <div class="repo-grid">
     <a href="https://github.com/aloth/JudgeGPT" class="repo-card">
       <div class="top">
-        <div class="icon">⚖️</div>
-        <div class="name">JudgeGPT</div>
-        <div class="stars">⭐ 8</div>
+        <div class="name">JudgeGPT 2.0</div>
+        <div class="badge">Next.js 15</div>
       </div>
-      <p>Human evaluation platform. Streamlit-based experiment collecting authenticity judgments, confidence levels, and reasoning.</p>
+      <p>Modern human evaluation platform with Daily News Quiz, instant ground-truth reveals, leaderboard, and Creative Commons compliance. Archived v1.3.3 Streamlit source on branch v1-streamlit.</p>
       <div class="tech">
-        <span>Python</span><span>Streamlit</span><span>MongoDB</span><span>React</span>
+        <span>Next.js 15</span><span>TypeScript</span><span>MongoDB</span><span>Tailwind CSS</span>
       </div>
     </a>
     <a href="https://github.com/aloth/RogueGPT" class="repo-card">
       <div class="top">
-        <div class="icon">🧪</div>
         <div class="name">RogueGPT</div>
-        <div class="stars">⭐ 5</div>
+        <div class="badge">Stimulus Generator</div>
       </div>
       <p>Controlled stimulus generator. Produces AI news fragments with explicit provenance across 10 models and 6 providers.</p>
       <div class="tech">
@@ -278,20 +383,83 @@ footer a{color:var(--muted);text-decoration:none}
 
 <section class="cta">
   <h2>Help us measure human perception</h2>
-  <p>Take the survey. Can you tell which news was written by AI? Most people can't.</p>
+  <p>Play the 5-fragment Daily News Quiz on JudgeGPT 2.0. Can you tell which news was written by AI and which is fake?</p>
   <div class="cta-buttons">
-    <a href="https://judgegpt.streamlit.app/" class="btn btn-red">🔬 Take the Survey</a>
+    <a href="https://judgegpt.alexloth.com" class="btn btn-red">Play JudgeGPT 2.0</a>
     <a href="https://github.com/aloth/JudgeGPT" class="btn btn-ghost">
-      <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      Star on GitHub ⭐
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      Star on GitHub
     </a>
-    <a href="https://doi.org/10.5281/zenodo.18703138" class="btn btn-ghost">📦 Zenodo Dataset</a>
+    <a href="https://doi.org/10.5281/zenodo.23054089" class="btn btn-ghost">Zenodo Dataset v1.2.1</a>
+    <a href="https://alexloth.com/research/publications/" class="btn btn-ghost">All Publications</a>
   </div>
 </section>
 
 <footer>
-  <p>By <a href="https://alexloth.com">Alexander Loth</a>, Martin Kappes & Marc-Oliver Pahl · Frankfurt UAS & IMT Atlantique · GPLv3</p>
+  <p>By <a href="https://alexloth.com">Alexander Loth</a>, Martin Kappes &amp; Marc-Oliver Pahl · Frankfurt UAS &amp; IMT Atlantique · GPLv3</p>
+  <p><a href="https://judgegpt.alexloth.com">judgegpt.alexloth.com</a> · <a href="https://github.com/aloth/JudgeGPT/tree/v1-streamlit">v1.3.3 Streamlit Archive</a></p>
 </footer>
 
+<script>
+(function () {
+  var BIBTEX = {
+    loth2026eroding: "@inproceedings{loth2026eroding,\n  author    = {Loth, Alexander and Kappes, Martin and Pahl, Marc-Oliver},\n  title     = {Eroding the Truth-Default: A Causal Analysis of Human Susceptibility to Foundation Model Hallucinations and Disinformation in the Wild},\n  booktitle = {Companion Proceedings of the ACM Web Conference 2026},\n  year      = {2026},\n  month     = jun,\n  publisher = {ACM},\n  address   = {New York, NY, USA},\n  pages     = {1125--1132},\n  doi       = {10.1145/3774905.3795832},\n  eprint    = {2601.22871},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CY}\n}",
+    loth2026judgegptwebsci: "@inproceedings{loth2026judgegptwebsci,\n  author    = {Loth, Alexander and Kappes, Martin and Pahl, Marc-Oliver},\n  title     = {Can Humans Tell? {A} Dual-Axis Study of Human Perception of {LLM}-Generated News},\n  booktitle = {Companion Publication of the 2026 18th ACM Web Science Conference},\n  year      = {2026},\n  month     = may,\n  publisher = {ACM},\n  address   = {New York, NY, USA},\n  pages     = {34--39},\n  doi       = {10.1145/3795513.3807431}\n}",
+    loth2026killchaingi: "@inproceedings{loth2026killchaingi,\n  author    = {Loth, Alexander and Kappes, Martin and Pahl, Marc-Oliver},\n  title     = {Interrupting the Chain: Human Perception of {AI}-Generated Disinformation Through a Kill Chain Lens},\n  booktitle = {INFORMATIK 2026: Digitale Resilienz},\n  editor    = {Dehne, Julian and Stollberg, Daniel and Tschorsch, Florian},\n  series    = {Lecture Notes in Informatics (LNI)},\n  volume    = {P-384},\n  pages     = {321--330},\n  year      = {2026},\n  publisher = {Gesellschaft f{\\\"u}r Informatik},\n  address   = {Bonn, Germany},\n  doi       = {10.18420/inf2026_22},\n  issn      = {2944-7682},\n  eprint    = {2608.21389},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CY}\n}",
+    loth2026symposium: "@inproceedings{loth2026symposium,\n  author    = {Loth, Alexander},\n  title     = {The Indistinguishability Threshold: Measuring Cognitive Vulnerabilities to {AI}-Generated Disinformation},\n  booktitle = {Companion Publication of the 2026 18th ACM Web Science Conference},\n  note      = {PhD Symposium},\n  year      = {2026},\n  month     = may,\n  publisher = {ACM},\n  address   = {New York, NY, USA},\n  pages     = {79--82},\n  doi       = {10.1145/3795513.3807421}\n}",
+    loth2026judgegptdata: "@dataset{loth2026judgegptdata,\n  title     = {{JudgeGPT} Human Perception Data: Dual-Axis Judgments of {AI}-Generated Disinformation},\n  author    = {Loth, Alexander},\n  year      = {2026},\n  publisher = {Zenodo},\n  doi       = {10.5281/zenodo.23054089},\n  version   = {1.2.1},\n  note      = {Concept DOI 10.5281/zenodo.18703384 always resolves to the latest version}\n}"
+  };
+
+  var activeKey = "loth2026eroding";
+  var codeEl = document.getElementById("bibtex-code");
+  var copyBtn = document.getElementById("copy-active-bibtex");
+  var tabs = document.querySelectorAll(".cite-tab");
+
+  function setTab(key) {
+    if (!BIBTEX[key]) return;
+    activeKey = key;
+    codeEl.textContent = BIBTEX[key];
+    tabs.forEach(function (tab) {
+      tab.classList.toggle("active", tab.getAttribute("data-tab") === key);
+    });
+  }
+
+  function copyText(text, btn, originalLabel) {
+    function markCopied() {
+      btn.textContent = "Copied!";
+      btn.classList.add("copied");
+      setTimeout(function () {
+        btn.textContent = originalLabel;
+        btn.classList.remove("copied");
+      }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markCopied).catch(function () {});
+    }
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      setTab(tab.getAttribute("data-tab"));
+    });
+  });
+
+  copyBtn.addEventListener("click", function () {
+    copyText(BIBTEX[activeKey], copyBtn, "Copy BibTeX");
+  });
+
+  document.querySelectorAll(".copy-btn[data-cite]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-cite");
+      setTab(key);
+      var box = document.getElementById("bibtex");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      copyText(BIBTEX[key], btn, btn.textContent);
+    });
+  });
+
+  setTab(activeKey);
+})();
+</script>
 </body>
 </html>
