@@ -1,88 +1,85 @@
 # JudgeGPT - Évaluation des Nouvelles (Fausses)
 
-JudgeGPT est un projet de recherche axé sur l'évaluation critique du contenu des nouvelles générées par l'IA, explorant spécifiquement la perception de l'authenticité dans les nouvelles générées par des machines par rapport à celles générées par des humains. Ce travail en phase initiale vise à recueillir des informations sur la manière dont les individus discernent les nouvelles réelles des nouvelles artificielles.
+JudgeGPT est une plateforme empirique de recherche consacrée à l'évaluation de la perception humaine des articles générés par IA par rapport au journalisme rédigé par des humains. Les participants évaluent des fragments d'actualités selon deux axes (origine : humain ou machine ; authenticité : authentique ou faux) et reçoivent un retour immédiat indiquant le modèle utilisé.
 
-Si vous êtes intéressé par cette application en action et souhaitez participer à l'évaluation des fausses nouvelles, veuillez visiter notre enquête interactive à l'adresse [https://judgegpt.streamlit.app/](https://judgegpt.streamlit.app/).
+La plateforme en ligne **JudgeGPT 2.0** est accessible sur [https://judgegpt.alexloth.com/](https://judgegpt.alexloth.com/). La documentation complète en anglais (incluant les DOI des jeux de données, les citations et les détails d'architecture) figure dans le [README en anglais](../../README.md).
 
 ## Aperçu du Projet
 
-Le cœur de JudgeGPT réside dans sa plateforme d'enquête interactive, construite avec Streamlit, qui invite les participants à lire des fragments de nouvelles et à évaluer s'ils croient que le contenu est généré par des humains ou des machines. Ce processus est important pour comprendre la perception du public, mais aussi pour affiner les méthodologies de détection et de génération de l'IA dans les développements futurs. Le projet fait partie d'une initiative de recherche plus vaste, complétant notre projet frère [RogueGPT](https://github.com/aloth/RogueGPT), qui se concentre sur la génération de contenus (fausses nouvelles).
+JudgeGPT 2.0 déploie l'interface web publique dans `web/` avec **Next.js 15** (React 19, TypeScript, Tailwind CSS v4), tout en conservant le schéma MongoDB partagé et le protocole scientifique d'évaluation. La plateforme propose des quiz quotidiens de 5 fragments (Daily Quiz), le suivi de séries (streaks), des liens de défi partageables et des cartes Open Graph `/api/og` générées côté serveur.
+
+Ce projet complète le projet frère [RogueGPT](https://github.com/aloth/RogueGPT), dédié à la génération contrôlée et multilingue de fragments d'actualités à partir de plusieurs grands modèles de langage.
+
+Pour la reproductibilité exacte des articles publiés en 2026, l'application Streamlit d'origine reste figée sur la branche [`v1-streamlit`](https://github.com/aloth/JudgeGPT/tree/v1-streamlit) (tag [`v1.3.3`](https://github.com/aloth/JudgeGPT/releases/tag/v1.3.3)).
 
 ## À propos du Nom : JudgeGPT
 
-Le nom JudgeGPT a été soigneusement choisi pour refléter l'objectif principal de ce projet de recherche. Le terme "GPT" est utilisé de manière pars pro toto, où il désigne non seulement les modèles Generative Pre-trained Transformer développés par OpenAI, mais s'étend pour couvrir un large éventail de grands modèles linguistiques (LLMs). Ce choix signifie que, bien que le projet puisse initialement se concentrer sur le contenu généré par les modèles GPT, il est fondamentalement conçu pour évaluer les fragments de nouvelles produits par tout LLM avancé. Le mot "Judge" est utilisé, car il se rapporte directement à l'action effectuée par les participants dans le projet. Les participants sont invités à juger les fragments de nouvelles qui leur sont présentés, en déterminant leur authenticité (réelle vs. fausse) et leur origine (générée par des humains vs. générée par des machines).
+Le nom JudgeGPT reflète l'objectif principal du projet. Le terme "GPT" est employé par *pars pro toto* pour désigner l'ensemble des grands modèles de langage (LLM) de différents fournisseurs, et non uniquement les modèles d'OpenAI. Le mot "Judge" fait directement référence à la tâche confiée aux participants : juger l'origine et l'authenticité de chaque fragment.
 
 ### Composants Clés
 
-- `app.py` : Le script principal de l'application qui alimente l'interface web Streamlit, facilitant le processus d'enquête, la collecte de données et l'interaction avec une base de données MongoDB pour le stockage des résultats.
-
-- `requirements.txt` : Un fichier simple listant tous les packages Python nécessaires pour assurer une configuration et un déploiement faciles de l'application JudgeGPT.
+- `web/` : L'application web actuelle JudgeGPT 2.0 (Next.js 15, React 19, TypeScript), comprenant le Daily Quiz, le mode défi, les cartes `/api/og` et `web/Dockerfile`.
+- `data_analysis/` : Outils d'exportation et d'analyse des données de participants, de fragments et de réponses stockées dans MongoDB.
+- Branche `v1-streamlit` (`v1.3.3`) : Version Streamlit figée (`app.py`, `requirements.txt`) permettant de reproduire les études publiées en 2026.
 
 ## Installation
 
-Pour participer au développement de JudgeGPT, suivez ces étapes :
+### JudgeGPT 2.0 (Next.js 15, recommandé)
 
-1. Clonez le dépôt sur votre machine locale.
-2. Installez les dépendances requises listées dans `requirements.txt` en utilisant pip :
+```bash
+git clone https://github.com/aloth/JudgeGPT.git
+cd JudgeGPT/web
+npm ci
+# Définir MONGODB_URI dans web/.env.local
+npm run dev
+```
 
-    ```bash
-    pip install -r requirements.txt
-    ```
+Ou via Docker :
 
-3. Lancez l'application Streamlit :
+```bash
+docker build -t judgegpt-web ./web
+docker run -p 3000:3000 -e MONGODB_URI="mongodb+srv://..." judgegpt-web
+```
 
-    ```bash
-    streamlit run app.py
-    ```
+### Version figée de l'étude 2026 (`v1-streamlit` / `v1.3.3`)
+
+Les instructions d'installation de l'application Streamlit d'origine sont disponibles dans le [README en anglais](../../README.md) et sur la branche [`v1-streamlit`](https://github.com/aloth/JudgeGPT/tree/v1-streamlit).
 
 ## Utilisation
 
-Lors de l'exécution de l'application, les utilisateurs sont présentés avec une série de fragments de nouvelles récupérés à partir d'une base de données MongoDB. Les participants sont invités à :
+Sur [https://judgegpt.alexloth.com/](https://judgegpt.alexloth.com/), les utilisateurs consultent une série de fragments d'actualités issus de MongoDB et :
 
-1. Lire chaque fragment de nouvelles.
-2. Utiliser des curseurs pour évaluer leur perception de l'authenticité du fragment (réel vs. faux) et de sa source (humain vs. machine).
-3. Soumettre leur réponse, contribuant ainsi au jeu de données de recherche.
+1. lisent chaque fragment,
+2. évaluent sur des échelles en 7 points l'origine (humain vs. machine), la véracité (vrai vs. faux) et leur familiarité avec le sujet,
+3. soumettent leur réponse, découvrent immédiatement la vérité terrain (y compris le modèle) et contribuent au jeu de données ouvert.
 
-Ce processus itératif permet de collecter des données précieuses sur les perceptions de l'authenticité des nouvelles, alimentant des études analytiques visant à améliorer les cadres de génération et de détection des nouvelles par IA.
+### Support Linguistique et Paramètres d'URL
 
-### Support Linguistique et Détection de Langue
+JudgeGPT détecte automatiquement la langue préférée du navigateur tout en permettant de la changer dans l'interface ou via des paramètres d'URL, par exemple [https://judgegpt.alexloth.com/?language=fr](https://judgegpt.alexloth.com/?language=fr) pour le français ou [https://judgegpt.alexloth.com/?language=de](https://judgegpt.alexloth.com/?language=de) pour l'allemand.
 
-JudgeGPT vise à fournir une expérience utilisateur personnalisée en déterminant automatiquement votre préférence linguistique pour adapter le contenu de l'enquête en conséquence. Cependant, si vous souhaitez définir manuellement votre langue préférée, vous pouvez facilement le faire dans l'application. De plus, il est possible de spécifier la langue de l'utilisateur via les paramètres de l'URL. Par exemple, pour définir la langue en allemand, vous pouvez utiliser l'URL [https://judgegpt.streamlit.app/?language=de](https://judgegpt.streamlit.app/?language=de), ou pour le français, [https://judgegpt.streamlit.app/?language=fr](https://judgegpt.streamlit.app/?language=fr).
-
-Actuellement, JudgeGPT supporte les langues suivantes :
+Langues prises en charge :
 - Anglais (`en`)
 - Allemand (`de`)
 - Français (`fr`)
 - Espagnol (`es`)
 
-## Statut du Projet
+## Jeux de Données et Publications
 
-En tant que projet en phase initiale, JudgeGPT évolue continuellement, avec des mises à jour et des améliorations régulières. L'objectif est d'élargir la portée de l'enquête, d'améliorer l'interface utilisateur et de approfondir les aspects analytiques du projet pour fournir des informations plus riches sur la dynamique de l'authenticité des nouvelles à l'ère de l'IA.
+Les données de perception humaine (539 participants, 2 546 évaluations) et le corpus de stimuli RogueGPT sont archivés sur Zenodo :
+
+- JudgeGPT Human Perception Data : [doi:10.5281/zenodo.18703384](https://doi.org/10.5281/zenodo.18703384) (v1.2.1 : `10.5281/zenodo.23054089`)
+- RogueGPT Stimulus Corpus : [doi:10.5281/zenodo.18703137](https://doi.org/10.5281/zenodo.18703137) (v1.2.1 : `10.5281/zenodo.23053786`)
+
+Les références BibTeX complètes et les liens vers les publications (WWW '26 Companion, WebSci '26 Companion, INFORMATIK 2026) sont regroupés dans le [README en anglais](../../README.md#citation).
 
 ## Contribuer
 
-Les contributions à JudgeGPT sont fortement encouragées, que ce soit sous forme d'améliorations de code, d'améliorations de la base de données ou de méthodologies analytiques. Si vous êtes intéressé, veuillez forker le dépôt et soumettre des pull requests avec vos changements proposés.
-
-## Directions Futures et Idées de Mise en Œuvre
-
-Bien que JudgeGPT ait établi un cadre de base pour évaluer les perceptions de l'authenticité des nouvelles, plusieurs idées passionnantes restent à mettre en œuvre. Ces améliorations visent à approfondir l'engagement, à enrichir l'expérience utilisateur et à fournir des perspectives plus nuancées sur les données collectées :
-
-- **Localisation** : Expansion de la plateforme pour supporter plusieurs langues et contenus régionaux, permettant une portée de recherche plus inclusive à l'échelle mondiale. Cela permettrait la collecte de données à travers divers contextes linguistiques et culturels, offrant une compréhension plus riche des perceptions globales de l'authenticité des nouvelles.
-
-- **Gamification** : Introduction d'éléments de gamification pour encourager la participation et rendre le processus d'évaluation plus engageant. Cela pourrait inclure des systèmes de points, des badges ou des classements pour récompenser les utilisateurs pour leurs contributions et leur précision dans l'identification des nouvelles vraies vs. fausses.
-
-- **Résultats (Visualisés)** : Développement d'un tableau de bord interactif où les participants peuvent voir les résultats en temps réel et les perspectives dérivées des données collectives. Cette visualisation rendrait non seulement le projet plus transparent, mais permettrait également aux utilisateurs de comprendre les tendances et les motifs dans la perception des nouvelles.
-
-- **Mécanismes de Retour d'Information Personnalisés** : Offrir aux utilisateurs des retours personnalisés sur leur performance, comme la fréquence à laquelle ils identifient correctement les fausses nouvelles ou comment leurs perceptions s'alignent avec les tendances plus larges. Cela pourrait également éduquer davantage les utilisateurs sur la manière de discerner l'authenticité des nouvelles.
+Les contributions à JudgeGPT sont les bienvenues, qu'il s'agisse d'améliorations du code, de traductions ou d'outils d'analyse. Forkez le dépôt et soumettez une Pull Request.
 
 ## Licence
 
-JudgeGPT est open-source et disponible sous la licence GNU GPLv3. Pour plus de détails, consultez le fichier LICENSE dans le dépôt.
-
-## Remerciements
-
-Ce projet utilise pymongo pour les interactions avec la base de données.
+JudgeGPT est distribué sous licence GNU GPLv3. Consultez le fichier [`LICENSE`](../../LICENSE) pour plus de détails.
 
 ## Avertissement
 
-JudgeGPT est un projet de recherche indépendant et n'est affilié à, soutenu par ou en aucune manière officiellement connecté à OpenAI. L'utilisation de "GPT" dans le nom de notre projet est purement à des fins descriptives, indiquant l'utilisation de modèles de transformateurs pré-entraînés génératifs comme technologie de base dans notre recherche. Les explorations et les découvertes de notre projet sont les nôtres et ne reflètent pas les vues ou les positions d'OpenAI ou de ses collaborateurs. Nous nous engageons à une recherche en IA responsable et adhérons à des lignes directrices éthiques dans tous les aspects de notre travail, y compris la génération et l'analyse de contenu.
+JudgeGPT est un projet de recherche indépendant et n'est ni affilié ni approuvé par OpenAI. L'utilisation de "GPT" dans le nom du projet est purement descriptive et renvoie par *pars pro toto* aux modèles de langage génératifs pré-entraînés.
